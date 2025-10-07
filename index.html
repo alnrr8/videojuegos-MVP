@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MVP · Catálogo de Videojuegos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">GameShelf</h1>
+      <nav class="nav">
+        <input id="searchInput" class="search" type="search" placeholder="Buscar juegos...">
+        <button id="showFavsBtn" class="btn small">Favoritos</button>
+        <button id="showAllBtn" class="btn small outline">Todos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="sidebar">
+      <h2>Filtros</h2>
+      <label>
+        Plataforma
+        <select id="platformFilter">
+          <option value="">Todas</option>
+          <option value="PC">PC</option>
+          <option value="PS5">PS5</option>
+          <option value="Switch">Switch</option>
+          <option value="Xbox">Xbox</option>
+        </select>
+      </label>
+
+      <label>
+        Género
+        <select id="genreFilter">
+          <option value="">Todos</option>
+          <option value="Acción">Acción</option>
+          <option value="RPG">RPG</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Simulación">Simulación</option>
+        </select>
+      </label>
+
+      <hr>
+      <div class="about">
+        <h3>Sobre este demo</h3>
+        <p>Proyecto didáctico que muestra el patrón <strong>MVP</strong>: 
+        Model para datos, View para DOM y Presenter para lógica.</p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="content-header">
+        <h2 id="catalogTitle">Catálogo</h2>
+        <span id="itemCount" class="muted">0 juegos</span>
+      </div>
+
+      <div id="gamesList" class="games-grid"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <p>No hay juegos que coincidan.</p>
+        <button id="resetFilters" class="btn">Restablecer filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Demo MVP · Hecho con ❤️ para aprendizaje — <span id="version">v2.0</span></small>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
